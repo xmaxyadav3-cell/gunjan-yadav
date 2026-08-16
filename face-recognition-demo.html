@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Face Recognition Demo | Gunjan Yadav</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" crossorigin="anonymous">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      padding: 24px;
+      background: linear-gradient(135deg, #0f172a, #312e81);
+      color: #e2e8f0;
+      font-family: "Inter", "Segoe UI", Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    .demo {
+      width: min(1100px, 100%);
+      margin: 0 auto;
+      padding: 28px;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 24px;
+      background: rgba(15, 23, 42, 0.92);
+      box-shadow: 0 30px 70px rgba(2, 6, 23, 0.34);
+    }
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #a5b4fc;
+      text-decoration: none;
+      font-weight: 800;
+      margin-bottom: 22px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #cbd5e1;
+      margin-bottom: 20px;
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .panel {
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 20px;
+      background: rgba(2, 6, 23, 0.36);
+      padding: 18px;
+    }
+
+    .camera-frame {
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      min-height: 430px;
+      border-radius: 18px;
+      background: #0b1220;
+      border: 1px solid rgba(165, 180, 252, 0.28);
+    }
+
+    video,
+    canvas {
+      width: 100%;
+      height: 100%;
+      min-height: 430px;
+      object-fit: cover;
+      display: block;
+      transform: scaleX(-1);
+    }
+
+    canvas {
+      display: none;
+    }
+
+    .face-guide {
+      position: absolute;
+      width: min(260px, 62%);
+      aspect-ratio: 1;
+      border: 3px solid #a5b4fc;
+      border-radius: 34px;
+      box-shadow: 0 0 0 999px rgba(2, 6, 23, 0.18), 0 0 36px rgba(165, 180, 252, 0.36);
+      pointer-events: none;
+    }
+
+    .face-guide::before,
+    .face-guide::after {
+      content: "";
+      position: absolute;
+      left: 16%;
+      right: 16%;
+      height: 2px;
+      background: rgba(165, 180, 252, 0.72);
+    }
+
+    .face-guide::before {
+      top: 34%;
+    }
+
+    .face-guide::after {
+      bottom: 28%;
+    }
+
+    .scan-line {
+      position: absolute;
+      left: 12%;
+      right: 12%;
+      top: 20%;
+      height: 3px;
+      border-radius: 999px;
+      background: #22d3ee;
+      box-shadow: 0 0 22px rgba(34, 211, 238, 0.72);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .camera-frame.scanning .scan-line {
+      opacity: 1;
+      animation: scan 1.5s ease-in-out infinite;
+    }
+
+    @keyframes scan {
+      0% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(220px);
+      }
+      100% {
+        transform: translateY(0);
+      }
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    button {
+      min-height: 46px;
+      border: 0;
+      border-radius: 999px;
+      padding: 12px 16px;
+      background: #a5b4fc;
+      color: #111827;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    button.secondary {
+      background: rgba(165, 180, 252, 0.14);
+      color: #c7d2fe;
+      border: 1px solid rgba(165, 180, 252, 0.24);
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .result-card {
+      display: grid;
+      gap: 14px;
+    }
+
+    .avatar {
+      width: 110px;
+      height: 110px;
+      display: grid;
+      place-items: center;
+      border-radius: 28px;
+      background: #eef2ff;
+      color: #4338ca;
+      font-size: 3rem;
+      border: 3px solid #6366f1;
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 9px 12px;
+      border-radius: 999px;
+      background: rgba(165, 180, 252, 0.12);
+      color: #c7d2fe;
+      font-weight: 800;
+    }
+
+    .match {
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(34, 211, 238, 0.1);
+      border: 1px solid rgba(34, 211, 238, 0.18);
+    }
+
+    .match strong {
+      display: block;
+      color: #f8fafc;
+      font-size: 1.2rem;
+      margin-bottom: 4px;
+    }
+
+    .confidence {
+      height: 10px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.18);
+      margin-top: 10px;
+    }
+
+    .confidence i {
+      display: block;
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #22d3ee, #a5b4fc);
+      transition: width 0.5s ease;
+    }
+
+    .log {
+      display: grid;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .log div {
+      display: grid;
+      grid-template-columns: 26px 1fr;
+      gap: 10px;
+      align-items: start;
+      color: #cbd5e1;
+    }
+
+    .log i {
+      color: #a5b4fc;
+      padding-top: 4px;
+    }
+
+    .note {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      color: #cbd5e1;
+      font-size: 0.94rem;
+    }
+
+    @media (max-width: 820px) {
+      body {
+        padding: 14px;
+      }
+
+      .demo {
+        padding: 18px;
+      }
+
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+
+      .camera-frame,
+      video,
+      canvas {
+        min-height: 300px;
+      }
+
+      .controls {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="demo">
+    <a href="projects.html"><i class="fas fa-arrow-left"></i> Back to Projects</a>
+    <h1>Face Recognition System</h1>
+    <p>Live camera interface for capturing a face image and running a recognition-style scan. The UI is ready for connecting a Python/OpenCV or Flask recognition model later.</p>
+
+    <section class="workspace">
+      <div class="panel">
+        <div class="camera-frame" id="camera-frame">
+          <video id="camera" autoplay playsinline muted></video>
+          <canvas id="snapshot"></canvas>
+          <div class="face-guide" aria-hidden="true"></div>
+          <div class="scan-line" aria-hidden="true"></div>
+        </div>
+        <div class="controls">
+          <button id="start-camera" type="button"><i class="fas fa-camera"></i> Start Camera</button>
+          <button id="scan-face" class="secondary" type="button" disabled><i class="fas fa-magnifying-glass"></i> Capture & Recognize</button>
+        </div>
+      </div>
+
+      <aside class="panel result-card">
+        <div class="avatar"><i class="fas fa-user"></i></div>
+        <div>
+          <h2 id="result-title">Waiting for camera</h2>
+          <p id="result-text">Start the camera, place your face inside the frame, then run recognition.</p>
+        </div>
+        <div class="status" id="status"><i class="fas fa-code-branch"></i> Demo ready</div>
+        <div class="match">
+          <strong id="match-name">No face scanned</strong>
+          <span id="match-detail">Confidence will appear after capture.</span>
+          <div class="confidence"><i id="confidence-bar"></i></div>
+        </div>
+        <div class="log">
+          <div><i class="fas fa-video"></i><span>Live image captured from browser camera.</span></div>
+          <div><i class="fas fa-crop-simple"></i><span>Face frame guides the capture area.</span></div>
+          <div><i class="fas fa-id-card"></i><span>Recognition result panel updates after scan.</span></div>
+        </div>
+        <div class="note">This is a frontend recognition demo. Real identity matching should be connected with trained Python/OpenCV, face-recognition, or Flask backend logic.</div>
+      </aside>
+    </section>
+  </main>
+
+  <script>
+    const camera = document.getElementById('camera');
+    const canvas = document.getElementById('snapshot');
+    const frame = document.getElementById('camera-frame');
+    const startButton = document.getElementById('start-camera');
+    const scanButton = document.getElementById('scan-face');
+    const resultTitle = document.getElementById('result-title');
+    const resultText = document.getElementById('result-text');
+    const status = document.getElementById('status');
+    const matchName = document.getElementById('match-name');
+    const matchDetail = document.getElementById('match-detail');
+    const confidenceBar = document.getElementById('confidence-bar');
+    let stream = null;
+
+    async function startCamera() {
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: 'user', width: { ideal: 960 }, height: { ideal: 720 } },
+          audio: false,
+        });
+        camera.srcObject = stream;
+        scanButton.disabled = false;
+        resultTitle.textContent = 'Camera active';
+        resultText.textContent = 'Place your face inside the guide and click Capture & Recognize.';
+        status.innerHTML = '<i class="fas fa-video"></i> Live camera active';
+      } catch (error) {
+        resultTitle.textContent = 'Camera permission needed';
+        resultText.textContent = 'Allow camera access, or open this page through localhost for browser camera support.';
+        status.innerHTML = '<i class="fas fa-triangle-exclamation"></i> Camera unavailable';
+      }
+    }
+
+    function captureFrame() {
+      const width = camera.videoWidth || 960;
+      const height = camera.videoHeight || 720;
+      canvas.width = width;
+      canvas.height = height;
+      const context = canvas.getContext('2d');
+      context.translate(width, 0);
+      context.scale(-1, 1);
+      context.drawImage(camera, 0, 0, width, height);
+    }
+
+    function runRecognitionDemo() {
+      captureFrame();
+      frame.classList.add('scanning');
+      scanButton.disabled = true;
+      resultTitle.textContent = 'Scanning face...';
+      resultText.textContent = 'Checking captured image against the saved demo profile.';
+      status.innerHTML = '<i class="fas fa-spinner"></i> Recognition running';
+      matchName.textContent = 'Analyzing...';
+      matchDetail.textContent = 'Please wait';
+      confidenceBar.style.width = '24%';
+
+      setTimeout(() => {
+        const confidence = 91 + Math.floor(Math.random() * 5);
+        frame.classList.remove('scanning');
+        scanButton.disabled = false;
+        resultTitle.textContent = 'Face recognized';
+        resultText.textContent = 'Captured image matched with the demo profile.';
+        status.innerHTML = '<i class="fas fa-circle-check"></i> Match found';
+        matchName.textContent = 'Gunjan Yadav';
+        matchDetail.textContent = `${confidence}% confidence match`;
+        confidenceBar.style.width = `${confidence}%`;
+      }, 1700);
+    }
+
+    startButton.addEventListener('click', startCamera);
+    scanButton.addEventListener('click', runRecognitionDemo);
+  </script>
+</body>
+</html>

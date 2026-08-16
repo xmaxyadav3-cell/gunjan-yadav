@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gunjan Yadav | Projects</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" crossorigin="anonymous">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: rgba(15, 23, 42, 0.92);
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #22d3ee;
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Inter", "Segoe UI", Arial, sans-serif;
+      background: radial-gradient(circle at top left, rgba(34, 211, 238, 0.14), transparent 32%), var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(15, 23, 42, 0.9);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+      backdrop-filter: blur(16px);
+    }
+
+    .navbar,
+    main {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 0;
+    }
+
+    .brand {
+      color: var(--accent);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+    }
+
+    .btn,
+    .demo-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 42px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(34, 211, 238, 0.22);
+      background: rgba(34, 211, 238, 0.1);
+      color: #dffbff;
+      font-weight: 700;
+    }
+
+    .hero {
+      padding: 58px 0 34px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      max-width: 700px;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      padding-bottom: 56px;
+    }
+
+    .card {
+      padding: 16px;
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      border-radius: var(--radius);
+      background: var(--panel);
+      box-shadow: 0 24px 50px rgba(2, 6, 23, 0.22);
+    }
+
+    .card-icon {
+      display: inline-grid;
+      place-items: center;
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: rgba(34, 211, 238, 0.12);
+      color: var(--accent);
+      margin-bottom: 14px;
+      font-size: 1.2rem;
+    }
+
+    .card h2 {
+      font-size: 1.18rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin-bottom: 16px;
+    }
+
+    .project-demo {
+      height: 190px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      border-radius: 16px;
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      background: rgba(2, 6, 23, 0.6);
+      margin-bottom: 16px;
+    }
+
+    .project-demo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: rgba(2, 6, 23, 0.76);
+    }
+
+    .app-preview {
+      width: min(270px, 92%);
+      padding: 14px;
+      border-radius: 16px;
+      background: #f8fafc;
+      color: #0f172a;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.18);
+    }
+
+    .app-preview strong {
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .app-preview span {
+      display: block;
+      padding: 9px 10px;
+      border-radius: 10px;
+      background: #e0f2fe;
+      margin-top: 8px;
+      font-size: 0.9rem;
+    }
+
+    .portfolio-preview {
+      display: grid;
+      gap: 10px;
+    }
+
+    .portfolio-preview .hero-line {
+      height: 16px;
+      width: 82%;
+      border-radius: 999px;
+      background: #0f172a;
+    }
+
+    .portfolio-preview .sub-line {
+      height: 9px;
+      width: 64%;
+      border-radius: 999px;
+      background: #94a3b8;
+    }
+
+    .portfolio-preview .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .portfolio-preview .mini-grid i {
+      display: block;
+      height: 48px;
+      border-radius: 12px;
+      background: #cffafe;
+    }
+
+    .email-preview .row {
+      display: grid;
+      grid-template-columns: 1fr 48px 72px;
+      gap: 8px;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 0.82rem;
+    }
+
+    .email-preview .sent {
+      color: #047857;
+      font-weight: 800;
+    }
+
+    .calculator-preview {
+      background: #111827;
+      color: #f8fafc;
+    }
+
+    .calc-display {
+      padding: 14px;
+      border-radius: 12px;
+      background: #020617;
+      text-align: right;
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .calc-keys {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .calc-keys i {
+      height: 32px;
+      border-radius: 9px;
+      background: #334155;
+    }
+
+    .calc-keys i:nth-child(4n) {
+      background: #22d3ee;
+    }
+
+    .snake-preview {
+      background: #052e16;
+      color: #dcfce7;
+    }
+
+    .face-preview {
+      background: #eef2ff;
+      color: #1e1b4b;
+      text-align: center;
+    }
+
+    .face-frame {
+      width: 112px;
+      height: 112px;
+      display: grid;
+      place-items: center;
+      margin: 4px auto 12px;
+      border: 3px solid #6366f1;
+      border-radius: 28px;
+      background: #e0e7ff;
+      color: #4338ca;
+      font-size: 2.4rem;
+    }
+
+    .face-preview span,
+    .pdf-preview span {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: rgba(99, 102, 241, 0.12);
+      color: #4338ca;
+      font-weight: 800;
+      font-size: 0.86rem;
+    }
+
+    .pdf-preview {
+      background: #fff7ed;
+      color: #431407;
+    }
+
+    .pdf-flow {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr;
+      gap: 7px;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 0.82rem;
+      text-align: center;
+    }
+
+    .pdf-flow b {
+      display: grid;
+      place-items: center;
+      min-height: 52px;
+      padding: 8px;
+      border-radius: 12px;
+      background: #fed7aa;
+    }
+
+    .pdf-flow i {
+      color: #f97316;
+    }
+
+    .snake-board {
+      position: relative;
+      height: 132px;
+      border-radius: 14px;
+      background-image: linear-gradient(#166534 1px, transparent 1px), linear-gradient(90deg, #166534 1px, transparent 1px);
+      background-size: 22px 22px;
+      background-color: #064e3b;
+      overflow: hidden;
+    }
+
+    .snake-piece {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      background: #86efac;
+    }
+
+    .snake-piece:nth-child(1) {
+      left: 66px;
+      top: 44px;
+    }
+
+    .snake-piece:nth-child(2) {
+      left: 88px;
+      top: 44px;
+    }
+
+    .snake-piece:nth-child(3) {
+      left: 110px;
+      top: 44px;
+    }
+
+    .food {
+      position: absolute;
+      right: 42px;
+      bottom: 34px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #f87171;
+    }
+
+    .project-tech,
+    .project-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .project-tech {
+      margin-bottom: 16px;
+    }
+
+    .tech-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 11px;
+      border-radius: 999px;
+      background: rgba(34, 211, 238, 0.1);
+      border: 1px solid rgba(34, 211, 238, 0.16);
+      color: #dffbff;
+      font-size: 0.9rem;
+    }
+
+    footer {
+      padding: 24px 16px 34px;
+      color: var(--muted);
+      text-align: center;
+      border-top: 1px solid rgba(148, 163, 184, 0.1);
+    }
+
+    @media (max-width: 760px) {
+      .navbar {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .btn,
+      .demo-link {
+        width: 100%;
+      }
+
+      .hero {
+        padding-top: 38px;
+      }
+
+      .project-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .card {
+        padding: 16px;
+        border-radius: 18px;
+      }
+
+      .project-demo {
+        height: 170px;
+      }
+
+      .pdf-flow {
+        grid-template-columns: 1fr;
+      }
+
+      .pdf-flow i {
+        transform: rotate(90deg);
+      }
+
+      .project-links {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="navbar">
+      <a class="brand" href="gunjan%20front%20end%20developer.html">Gunjan Yadav</a>
+      <a class="btn" href="gunjan%20front%20end%20developer.html#projects"><i class="fas fa-arrow-left"></i> Back to Portfolio</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Projects</h1>
+      <p>Selected projects showing frontend UI, JavaScript logic, backend integration, and automation workflows.</p>
+    </section>
+
+    <section class="project-grid" aria-label="All projects">
+      <article class="card">
+        <div class="card-icon"><i class="fas fa-laptop-code"></i></div>
+        <h2>Portfolio Website</h2>
+        <p>Responsive portfolio with project gallery, certificate pages, resume download, contact form, backend storage, and admin workflow.</p>
+        <div class="project-demo">
+          <div class="app-preview portfolio-preview" aria-label="Portfolio website preview">
+            <strong>Portfolio</strong>
+            <div class="hero-line"></div>
+            <div class="sub-line"></div>
+            <div class="mini-grid">
+              <i></i>
+              <i></i>
+              <i></i>
+            </div>
+          </div>
+        </div>
+        <div class="project-tech">
+          <span class="tech-badge"><i class="fab fa-html5"></i>HTML</span>
+          <span class="tech-badge"><i class="fab fa-css3-alt"></i>CSS</span>
+          <span class="tech-badge"><i class="fab fa-js-square"></i>JavaScript</span>
+          <span class="tech-badge"><i class="fab fa-node-js"></i>Node.js</span>
+        </div>
+        <div class="project-links">
+          <a href="gunjan%20front%20end%20developer.html" class="demo-link"><i class="fas fa-globe"></i> Live Demo</a>
+          <a href="https://github.com/xmaxyadav3-cell/portfolio-yadav.git" class="demo-link" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-icon"><i class="fas fa-envelope"></i></div>
+        <h2>Email Automation</h2>
+        <p>Google Sheets and Apps Script workflow that compares due dates and sends reminder emails at 15, 10, 5, 0, -5, and -10 days.</p>
+        <div class="project-demo">
+          <div class="app-preview email-preview" aria-label="Email Automation workflow preview">
+            <strong>Due Date Sheet</strong>
+            <div class="row"><b>Aarav</b><em>15</em><small class="sent">Send</small></div>
+            <div class="row"><b>Metro</b><em>0</em><small class="sent">Send</small></div>
+            <div class="row"><b>Pixel</b><em>-10</em><small class="sent">Send</small></div>
+          </div>
+        </div>
+        <div class="project-tech">
+          <span class="tech-badge"><i class="fab fa-google"></i>Apps Script</span>
+          <span class="tech-badge"><i class="fas fa-table"></i>Google Sheets</span>
+          <span class="tech-badge"><i class="fas fa-envelope-open-text"></i>Email</span>
+        </div>
+        <div class="project-links">
+          <a href="email-automation-demo.html" class="demo-link"><i class="fas fa-globe"></i> Workflow Demo</a>
+          <a href="https://github.com/xmaxyadav3-cell/emailautomation-.git" class="demo-link" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-icon"><i class="fas fa-list-check"></i></div>
+        <h2>To-Do List App</h2>
+        <p>Task manager with add, complete, filter, delete, and browser local storage support for daily planning.</p>
+        <div class="project-demo">
+          <div class="app-preview">
+            <strong>Today</strong>
+            <span>Build portfolio section</span>
+            <span>Review contact form</span>
+            <span>Prepare project update</span>
+          </div>
+        </div>
+        <div class="project-tech">
+          <span class="tech-badge"><i class="fab fa-html5"></i>HTML</span>
+          <span class="tech-badge"><i class="fab fa-css3-alt"></i>CSS</span>
+          <span class="tech-badge"><i class="fab fa-js-square"></i>JavaScript</span>
+          <span class="tech-badge"><i class="fas fa-database"></i>Local Storage</span>
+        </div>
+        <div class="project-links">
+          <a href="todo-list.html" class="demo-link"><i class="fas fa-globe"></i> Live Demo</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-icon"><i class="fas fa-user-shield"></i></div>
+        <h2>Face Recognition System</h2>
+        <p>Face recognition project planned for detecting and verifying users through image-based matching with a clean web interface.</p>
+        <div class="project-demo">
+          <div class="app-preview face-preview" aria-label="Face Recognition project preview">
+            <div class="face-frame"><i class="fas fa-user"></i></div>
+            <strong>Face Match</strong>
+            <span>In Progress</span>
+          </div>
+        </div>
+        <div class="project-tech">
+          <span class="tech-badge"><i class="fab fa-python"></i>Python</span>
+          <span class="tech-badge"><i class="fas fa-camera"></i>Computer Vision</span>
+          <span class="tech-badge"><i class="fab fa-html5"></i>HTML</span>
+          <span class="tech-badge"><i class="fab fa-css3-alt"></i>CSS</span>
+          <span class="tech-badge"><i class="fab fa-js-square"></i>JavaScript</span>
+        </div>
+        <div class="project-links">
+          <a href="face-recognition-demo.html" class="demo-link"><i class="fas fa-globe"></i> Live Demo</a>
+          <a href="https://github.com/xmaxyadav3-cell/face-recognition.git" class="demo-link" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-icon"><i class="fas fa-file-pdf"></i></div>
+        <h2>PDF Data Extraction</h2>
+        <p>Flask-based project planned to extract data from PDFs, compare records, and send mail after matching the required conditions.</p>
+        <div class="project-demo">
+          <div class="app-preview pdf-preview" aria-label="PDF Data Extraction project preview">
+            <div class="pdf-flow">
+              <b>PDF</b>
+              <i class="fas fa-arrow-right"></i>
+              <b>Compare</b>
+              <i class="fas fa-arrow-right"></i>
+              <b>Mail</b>
+            </div>
+            <span>Workflow Coming Soon</span>
+          </div>
+        </div>
+        <div class="project-tech">
+          <span class="tech-badge"><i class="fab fa-python"></i>Python</span>
+          <span class="tech-badge"><i class="fas fa-flask"></i>Flask</span>
+          <span class="tech-badge"><i class="fab fa-html5"></i>HTML</span>
+          <span class="tech-badge"><i class="fab fa-css3-alt"></i>CSS</span>
+          <span class="tech-badge"><i class="fab fa-js-square"></i>JavaScript</span>
+          <span class="tech-badge"><i class="fas fa-envelope-open-text"></i>Email</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-icon"><i class="fas fa-calculator"></i></div>
+        <h2>Calculator App</h2>
+        <p>Responsive calculator experience with JavaScript logic, input handling, and clean interface transitions.</p>
+        <div class="project-demo">
+          <div class="app-preview calculator-preview" aria-label="Calculator app preview">
+            <div class="calc-display">128.50</div>
+            <div class="calc-keys">
+              <i></i><i></i><i></i><i></i>
+              <i></i><i></i><i></i><i></i>
+              <i></i><i></i><i></i><i></i>
+            </div>
+          </div>
+        </div>
+        <div class="project-tech">
+          <span class="tech-badge"><i class="fab fa-js-square"></i>JavaScript</span>
+          <span class="tech-badge"><i class="fab fa-css3-alt"></i>CSS</span>
+          <span class="tech-badge"><i class="fab fa-html5"></i>HTML</span>
+        </div>
+        <div class="project-links">
+          <a href="calculator-app.html" class="demo-link"><i class="fas fa-globe"></i> Live Demo</a>
+          <a href="https://github.com/xmaxyadav3-cell/Calculator.git" class="demo-link" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-icon"><i class="fas fa-gamepad"></i></div>
+        <h2>Snake Game</h2>
+        <p>Browser game featuring collision detection, dynamic scoring, restart flow, and compact JavaScript game logic.</p>
+        <div class="project-demo">
+          <div class="app-preview snake-preview" aria-label="Snake game preview">
+            <strong>Score 42</strong>
+            <div class="snake-board">
+              <i class="snake-piece"></i>
+              <i class="snake-piece"></i>
+              <i class="snake-piece"></i>
+              <i class="food"></i>
+            </div>
+          </div>
+        </div>
+        <div class="project-tech">
+          <span class="tech-badge"><i class="fab fa-js-square"></i>JavaScript</span>
+          <span class="tech-badge"><i class="fab fa-html5"></i>HTML</span>
+          <span class="tech-badge"><i class="fab fa-css3-alt"></i>CSS</span>
+        </div>
+        <div class="project-links">
+          <a href="snake-game.html" class="demo-link"><i class="fas fa-globe"></i> Live Demo</a>
+          <a href="https://github.com/xmaxyadav3-cell/snake-game-.git" class="demo-link" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    Designed and developed by Gunjan Yadav.
+  </footer>
+</body>
+</html>

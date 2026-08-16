@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do List App | Gunjan Yadav</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" crossorigin="anonymous">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: linear-gradient(135deg, #0f172a, #164e63);
+      color: #e2e8f0;
+      font-family: "Inter", "Segoe UI", Arial, sans-serif;
+    }
+
+    .app {
+      width: min(720px, 100%);
+      padding: 24px;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 22px;
+      background: rgba(15, 23, 42, 0.92);
+      box-shadow: 0 30px 70px rgba(2, 6, 23, 0.32);
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    a {
+      color: #67e8f9;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 5vw, 2.6rem);
+      margin-bottom: 6px;
+    }
+
+    p {
+      color: #94a3b8;
+    }
+
+    form {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      margin: 22px 0;
+    }
+
+    input {
+      min-height: 48px;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 14px;
+      padding: 0 14px;
+      background: #0b1220;
+      color: #f8fafc;
+      font: inherit;
+    }
+
+    button {
+      min-height: 48px;
+      border: 0;
+      border-radius: 14px;
+      padding: 0 16px;
+      background: #22d3ee;
+      color: #06101a;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .filter {
+      background: rgba(34, 211, 238, 0.1);
+      color: #dffbff;
+      border: 1px solid rgba(34, 211, 238, 0.18);
+    }
+
+    .filter.active {
+      background: #22d3ee;
+      color: #06101a;
+    }
+
+    .tasks {
+      display: grid;
+      gap: 10px;
+      list-style: none;
+    }
+
+    .task {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 14px;
+      background: rgba(2, 6, 23, 0.4);
+    }
+
+    .task.done span {
+      color: #94a3b8;
+      text-decoration: line-through;
+    }
+
+    .task input {
+      width: 18px;
+      min-height: 18px;
+      accent-color: #22d3ee;
+    }
+
+    .delete {
+      min-height: 36px;
+      width: 38px;
+      padding: 0;
+      background: rgba(248, 113, 113, 0.16);
+      color: #fecaca;
+    }
+
+    .summary {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 18px;
+      color: #94a3b8;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 560px) {
+      body {
+        padding: 14px;
+      }
+
+      .app {
+        padding: 18px;
+      }
+
+      .topbar,
+      .summary {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      form {
+        grid-template-columns: 1fr;
+      }
+
+      button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <div class="topbar">
+      <div>
+        <h1>To-Do List</h1>
+        <p>Add tasks, mark complete, filter, and save work in the browser.</p>
+      </div>
+      <a href="projects.html"><i class="fas fa-arrow-left"></i> Projects</a>
+    </div>
+
+    <form id="task-form">
+      <input id="task-input" type="text" placeholder="Add a new task" maxlength="90" required>
+      <button type="submit"><i class="fas fa-plus"></i> Add Task</button>
+    </form>
+
+    <div class="filters" aria-label="Task filters">
+      <button class="filter active" type="button" data-filter="all">All</button>
+      <button class="filter" type="button" data-filter="active">Active</button>
+      <button class="filter" type="button" data-filter="done">Done</button>
+    </div>
+
+    <ul id="tasks" class="tasks"></ul>
+
+    <div class="summary">
+      <span id="count">0 tasks</span>
+      <a href="#" id="clear-done">Clear completed</a>
+    </div>
+  </main>
+
+  <script>
+    const form = document.getElementById('task-form');
+    const input = document.getElementById('task-input');
+    const list = document.getElementById('tasks');
+    const count = document.getElementById('count');
+    const clearDone = document.getElementById('clear-done');
+    const filterButtons = Array.from(document.querySelectorAll('.filter'));
+    const storageKey = 'gunjan-todo-tasks';
+    let filter = 'all';
+    let tasks = JSON.parse(localStorage.getItem(storageKey) || '[]');
+
+    if (!tasks.length) {
+      tasks = [
+        { id: 1, text: 'Update portfolio project section', done: true },
+        { id: 2, text: 'Test contact form on localhost', done: false },
+        { id: 3, text: 'Prepare email automation workflow', done: false },
+      ];
+    }
+
+    function save() {
+      localStorage.setItem(storageKey, JSON.stringify(tasks));
+    }
+
+    function render() {
+      const visibleTasks = tasks.filter(task => {
+        if (filter === 'active') return !task.done;
+        if (filter === 'done') return task.done;
+        return true;
+      });
+
+      list.innerHTML = visibleTasks.map(task => `
+        <li class="task ${task.done ? 'done' : ''}">
+          <input type="checkbox" ${task.done ? 'checked' : ''} data-action="toggle" data-id="${task.id}" aria-label="Mark task complete">
+          <span>${task.text.replace(/[<>&]/g, char => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' }[char]))}</span>
+          <button class="delete" type="button" data-action="delete" data-id="${task.id}" aria-label="Delete task"><i class="fas fa-trash"></i></button>
+        </li>
+      `).join('');
+
+      const activeCount = tasks.filter(task => !task.done).length;
+      count.textContent = `${activeCount} active task${activeCount === 1 ? '' : 's'}`;
+      save();
+    }
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const text = input.value.trim();
+      if (!text) return;
+      tasks.unshift({ id: Date.now(), text, done: false });
+      input.value = '';
+      render();
+    });
+
+    list.addEventListener('click', (event) => {
+      const target = event.target.closest('[data-action]');
+      if (!target) return;
+      const id = Number(target.dataset.id);
+      if (target.dataset.action === 'toggle') {
+        tasks = tasks.map(task => task.id === id ? { ...task, done: !task.done } : task);
+      }
+      if (target.dataset.action === 'delete') {
+        tasks = tasks.filter(task => task.id !== id);
+      }
+      render();
+    });
+
+    filterButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        filter = button.dataset.filter;
+        filterButtons.forEach(item => item.classList.toggle('active', item === button));
+        render();
+      });
+    });
+
+    clearDone.addEventListener('click', (event) => {
+      event.preventDefault();
+      tasks = tasks.filter(task => !task.done);
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+node_modules/
+contact-data.db
+.DS_Store
+.env
+po_invoice_backend/.env
+po_invoice_backend/.venv/
+po_invoice_backend/uploads/
+po_invoice_backend/reports/
